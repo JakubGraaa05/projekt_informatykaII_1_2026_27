@@ -1,0 +1,50 @@
+{
+    "tasks": [
+        {
+            "label": "compiler",
+            "type": "shell",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-std=gnu++17",
+                "-c",
+                "main.cpp",
+                "-IC:/msys64/ucrt64/include"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "linker",
+            "type": "shell",
+            "command": "C:/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-std=gnu++17",
+                "main.o",
+                "-o",
+                "sfml_app.exe",
+                "-LC:/msys64/ucrt64/lib",
+                "-lsfml-audio",
+                "-lsfml-graphics",
+                "-lsfml-window",
+                "-lsfml-system"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        },
+        {
+            "label": "Build SFML",
+            "dependsOn": [
+                "compiler",
+                "linker"
+            ],
+            "dependsOrder": "sequence",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ],
+    "version": "2.0.0"
+}

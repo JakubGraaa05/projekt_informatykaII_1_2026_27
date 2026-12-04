@@ -8,6 +8,9 @@
                 "-std=gnu++17",
                 "-c",
                 "main.cpp",
+                "paletka.cpp",
+                "pilka.cpp",
+                "stone.cpp",
                 "-IC:/msys64/ucrt64/include"
             ],
             "options": {
@@ -21,6 +24,9 @@
             "args": [
                 "-std=gnu++17",
                 "main.o",
+                "paletka.o",
+                "pilka.o",
+                "stone.o",
                 "-o",
                 "sfml_app.exe",
                 "-LC:/msys64/ucrt64/lib",

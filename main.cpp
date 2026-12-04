@@ -9,6 +9,7 @@ Zakres indywidualny: Gra zręcznościowa typu Arkanoid na planszy z paletką ste
 #include <cmath>
 #include <array>
 #include <vector>
+#include <algorithm>
 #include "stone.h"
 #include "paletka.h"
 #include "pilka.h"
@@ -21,6 +22,9 @@ int main(){
     const float ROZMIAR_BLOKU_X = 105.f;
     const float WIDTH = 640.f;
     const float HEIGHT = 480.f;
+
+    bloki.reserve(ILOSC_KOLUMN * ILOSC_WIERSZY);
+
     sf::RenderWindow window(sf::VideoMode({static_cast<unsigned int>(WIDTH), static_cast<unsigned int>(HEIGHT)}), "Arkanoid test");
     window.setFramerateLimit(60);
 
@@ -56,6 +60,22 @@ int main(){
 
         if (pilka.kolizjaPaletka(pal)) {
             std::cout << "HIT PADDLE!\n";
+        }
+
+        bool uderzonoBlok = false;
+        for (auto& blok : bloki) {
+            if (pilka.kolizjaBlok(blok)) {
+                uderzonoBlok = true;
+                break;
+            }
+        }
+
+        if (uderzonoBlok) {
+            bloki.erase(
+                std::remove_if(bloki.begin(), bloki.end(),
+                    [](const Stone& s) { return s.isDestroyed(); }),
+                bloki.end()
+            );
         }
 
         if (pilka.gety() - pilka.getPromien() > HEIGHT) { 

@@ -1,6 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "paletka.h"
+#include "stone.h"
 
 class Pilka {
 private:
@@ -18,6 +19,7 @@ public:
     void odbijY();
     void kolizjaSciana(float width, float height);
     bool kolizjaPaletka(Paletka& p);
+    bool kolizjaBlok(Stone& blok);
     void draw(sf::RenderTarget& target);
     float getx() {return x;}
     float gety() {return y;}

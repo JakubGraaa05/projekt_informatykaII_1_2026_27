@@ -1,5 +1,6 @@
 #include "pilka.h"
 #include <cmath>
+#include <algorithm>
 
 Pilka::Pilka(float sx, float sy, float svx, float svy, float sr) {
     x = sx;
@@ -53,6 +54,33 @@ bool Pilka::kolizjaPaletka(Paletka& p) {
     if (nadPaletkaX && dotykaGory) {
         vy = -std::abs(vy);
         shape.setPosition({x, y});
+        return true;
+    }
+    return false;
+}
+
+bool Pilka::kolizjaBlok(Stone& blok) {
+    if (blok.isDestroyed()) {
+        return false;
+    }
+
+    sf::Vector2f pos = blok.getPosition();
+    sf::Vector2f size = blok.getSize();
+
+    float najblizszyX = std::clamp(x, pos.x, pos.x + size.x);
+    float najblizszyY = std::clamp(y, pos.y, pos.y + size.y);
+
+    float dx = x - najblizszyX;
+    float dy = y - najblizszyY;
+
+    if ((dx * dx + dy * dy) <= (r * r)) {
+        if (std::abs(dx) > std::abs(dy)) {
+            odbijX();
+        } else {
+            odbijY();
+        }
+        przesun();
+        blok.trafienie();
         return true;
     }
     return false;

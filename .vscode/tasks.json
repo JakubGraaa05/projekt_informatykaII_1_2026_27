@@ -11,6 +11,7 @@
                 "paletka.cpp",
                 "pilka.cpp",
                 "stone.cpp",
+                "game.cpp",
                 "-IC:/msys64/ucrt64/include"
             ],
             "options": {
@@ -27,6 +28,7 @@
                 "paletka.o",
                 "pilka.o",
                 "stone.o",
+                "game.o",
                 "-o",
                 "sfml_app.exe",
                 "-LC:/msys64/ucrt64/lib",

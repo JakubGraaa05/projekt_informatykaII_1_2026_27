@@ -7,12 +7,9 @@ const float WIDTH = 640.f;
 const float HEIGHT = 480.f;
 
 Game::Game()
-    : m_window(sf::VideoMode({static_cast<unsigned int>(WIDTH), static_cast<unsigned int>(HEIGHT)}), "Arkanoid test"),
-      m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
-      m_pilka(320.f, 300.f, 4.f, 3.f, 8.f)
+    :  m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
+       m_pilka (320.f, 250.f, 4.f, -3.f, 8.f)
 {
-    m_window.setFramerateLimit(60);
-
     const int ILOSC_KOLUMN = 6;
     const int ILOSC_WIERSZY = 7;
     const float ROZMIAR_BLOKU_Y = 25.f;
@@ -26,23 +23,6 @@ Game::Game()
             sf::Vector2f size(ROZMIAR_BLOKU_X, ROZMIAR_BLOKU_Y);
             int L = (y < 1) ? 3 : (y < 3) ? 2 : 1;
             m_bloki.emplace_back(pos, size, L);
-        }
-    }
-}
-
-void Game::run() {
-    while (m_window.isOpen()) {
-        sf::Time dt = m_deltaClock.restart();
-        processEvents();
-        update(dt);
-        render();
-    }
-}
-
-void Game::processEvents() {
-    while (const std::optional event = m_window.pollEvent()) {
-        if (event->is<sf::Event::Closed>()) {
-            m_window.close();
         }
     }
 }
@@ -81,18 +61,15 @@ void Game::update(sf::Time dt) {
             );
         }
 
-        if (m_pilka.gety() - m_pilka.getPromien() > HEIGHT) { 
-            std::cout << "MISS! KONIEC GRY\n"; 
-            m_window.close();
+        if (m_pilka.gety() - m_pilka.getPromien() > HEIGHT) {
+        std::cout << "MISS! KONIEC GRY\n";
         }
     }
-void Game::render() {
-    m_window.clear(sf::Color(20, 20, 30));
-
+void Game::render(sf::RenderTarget& target) {
     for (const auto& blok : m_bloki) {
-        blok.draw(m_window);
+        blok.draw(target);
     }
-    m_paletka.draw(m_window);
-    m_pilka.draw(m_window);
-    m_window.display();
+    m_paletka.draw(target);
+    m_pilka.draw(target);
+
 }

@@ -42,3 +42,6 @@ void Stone::draw(sf::RenderTarget& target) const {
         target.draw(*this);
     }
 }
+int Stone::getHP() const {
+    return m_punktyZycia;
+}

@@ -11,10 +11,20 @@ private:
     Paletka m_paletka;
     Pilka m_pilka;
     std::vector<Stone> m_bloki;
+    bool pilkaNaPaletce = true;
+    int punkty = 0;
 
 public:
     Game();
     void update(sf::Time dt);
     void render(sf::RenderTarget& target);
+    bool zapiszGre(const std::string& filename);
+    const Paletka& getPaletka() const {return m_paletka;}
+    const Pilka& getPilka() const {return m_pilka;}
+    const std::vector<Stone>& getBloki() const {return m_bloki; }
+    Paletka& getPaletka() {return m_paletka;}
+    Pilka& getPilka() {return m_pilka;}
+    std::vector<Stone>& getBloki() {return m_bloki;}
+    int getPunkty() const {return punkty;}
 };
 

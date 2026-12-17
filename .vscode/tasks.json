@@ -13,6 +13,7 @@
                 "stone.cpp",
                 "game.cpp",
                 "menu.cpp",
+                "gamestate.cpp",
                 "-IC:/msys64/ucrt64/include"
             ],
             "options": {
@@ -31,6 +32,7 @@
                 "stone.o",
                 "game.o",
                 "menu.o",
+                "gamestate.o",
                 "-o",
                 "sfml_app.exe",
                 "-LC:/msys64/ucrt64/lib",

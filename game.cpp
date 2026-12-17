@@ -2,13 +2,16 @@
 #include <iostream>
 #include <optional>
 #include <algorithm>
+#include "gamestate.h"
+#include <fstream>
 
 const float WIDTH = 640.f;
 const float HEIGHT = 480.f;
 
 Game::Game()
-    :  m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
-       m_pilka (320.f, 250.f, 4.f, -3.f, 8.f)
+    : m_paletka(320.f, 440.f, 100.f, 20.f, 8.f),
+      m_pilka(320.f, 440.f - 10.f - 8.f, 4.f, -3.f, 8.f),
+      pilkaNaPaletce(true)
 {
     const int ILOSC_KOLUMN = 6;
     const int ILOSC_WIERSZY = 7;
@@ -37,32 +40,49 @@ void Game::update(sf::Time dt) {
             m_paletka.przesunPrawo();
         }
         m_paletka.ograniczRuch(WIDTH);
-        
+        float startX = m_paletka.getx();
+        float startY = m_paletka.gety() - m_paletka.getWysokosc() / 2.f - m_pilka.getPromien() - 1.f;
+        if (pilkaNaPaletce) {
+        m_pilka.reset({startX, startY}, {0.f, 0.f});
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)) {
+            pilkaNaPaletce = false;
+            m_pilka.reset({startX, startY}, {4.f, -3.f});
+        }
+        return;
+    }
         m_pilka.przesun();
         m_pilka.kolizjaSciana(WIDTH, HEIGHT);
-
         if (m_pilka.kolizjaPaletka(m_paletka)) {
             std::cout << "HIT PADDLE!\n";
         }
-
         bool uderzonoBlok = false;
+        bool zniszczonoBlok = false;
         for (auto& blok : m_bloki) {
             if (m_pilka.kolizjaBlok(blok)) {
-                uderzonoBlok = true;
+                if (blok.isDestroyed()) {
+                    punkty += 10;
+                    zniszczonoBlok = true;
+                    std::cout << "Zniszczono blok! Punkty: " << punkty << "\n";
+                }
                 break;
             }
         }
-
-        if (uderzonoBlok) {
+        if (zniszczonoBlok) {
             m_bloki.erase(
                 std::remove_if(m_bloki.begin(), m_bloki.end(),
                     [](const Stone& s) { return s.isDestroyed(); }),
                 m_bloki.end()
             );
         }
-
         if (m_pilka.gety() - m_pilka.getPromien() > HEIGHT) {
-        std::cout << "MISS! KONIEC GRY\n";
+        std::cout << "MISS! KONIEC GRY! PUNKTY SA ZLICZANE OD NOWA\n";
+        std::ofstream plikWyniki("wyniki.txt", std::ios::app);
+        if (plikWyniki.is_open()) {
+            plikWyniki << punkty << "\n";
+        }
+        punkty = 0;
+        pilkaNaPaletce = true;
+        m_pilka.reset({m_paletka.getx(), startY}, {0.f, 0.f});
         }
     }
 void Game::render(sf::RenderTarget& target) {
@@ -72,4 +92,10 @@ void Game::render(sf::RenderTarget& target) {
     m_paletka.draw(target);
     m_pilka.draw(target);
 
+}
+
+bool Game::zapiszGre(const std::string& filename) {
+    GameState gameState;
+    gameState.capture(m_paletka, m_pilka, m_bloki);
+    return gameState.saveToFile(filename);
 }

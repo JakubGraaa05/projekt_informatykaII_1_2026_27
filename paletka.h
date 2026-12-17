@@ -16,8 +16,9 @@ public:
     void przesunPrawo();
     void ograniczRuch(float width);
     void draw(sf::RenderTarget& target);
-    float getx() {return x;}
-    float gety() {return y;}
+    float getx() const {return x;}
+    float gety() const {return y;}
     float getSzerokosc() {return szerokosc;}
     float getWysokosc() {return wysokosc;}
+    void setPosition(sf::Vector2f pos);
 };

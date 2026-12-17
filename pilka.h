@@ -21,9 +21,10 @@ public:
     bool kolizjaPaletka(Paletka& p);
     bool kolizjaBlok(Stone& blok);
     void draw(sf::RenderTarget& target);
-    float getx() {return x;}
-    float gety() {return y;}
-    float getvx() {return vx;}
-    float getvy() {return vy;}
+    float getx() const {return x;}
+    float gety() const {return y;}
+    float getvx() const {return vx;}
+    float getvy() const {return vy;}
     float getPromien() {return r;}
+    void reset(sf::Vector2f pos, sf::Vector2f vel);
 };

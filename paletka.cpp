@@ -36,3 +36,10 @@ void Paletka::ograniczRuch(float width) {
 void Paletka::draw(sf::RenderTarget& target) {
     target.draw(shape);
 }
+
+void Paletka::setPosition(sf::Vector2f pos) {
+    x = pos.x;
+    y = pos.y;
+    shape.setPosition(pos);
+}
+

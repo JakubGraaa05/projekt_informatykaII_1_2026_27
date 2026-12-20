@@ -1,6 +1,7 @@
 # Arkanoid (C++ / SFML)
 
 - Gra zręcznościowa typu Arkanoid z paletką sterowaną w poziomie, odbijającą się piłką i siatką bloków o różnej wytrzymałości.
+- Biblioteka: [SFML](https://www.sfml-dev.org/), kompilacja w VS Code (tasks.json).
 
 ## Tryby i opcje w menu
 - Nowa gra: tryb standardowy (3 życia gracza, bloki o wytrzymałości 1-3, piłka na paletce do wciśnięcia spacji)

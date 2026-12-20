@@ -2,9 +2,9 @@
 
 const std::array<sf::Color, 4> Stone::m_colorLUT = {
     sf::Color::Transparent, // L = 0
-    sf::Color::Red,         // L = 1
-    sf::Color::Yellow,      // L = 2
-    sf::Color::Blue         // L = 3
+    sf::Color(160, 230, 50),         // L = 1
+    sf::Color(15, 185, 130),      // L = 2
+    sf::Color(10, 150, 140)         // L = 3
 };
 
 Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L)
@@ -44,4 +44,8 @@ void Stone::draw(sf::RenderTarget& target) const {
 }
 int Stone::getHP() const {
     return m_punktyZycia;
+}
+void Stone::ustawKolorHardcore() {
+    m_hardcore = true;
+    this->setFillColor(sf::Color(220, 38, 38));
 }

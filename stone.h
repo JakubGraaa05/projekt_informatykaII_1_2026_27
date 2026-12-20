@@ -8,6 +8,7 @@ class Stone : public sf::RectangleShape
         int m_punktyZycia;
         bool m_jestZniszczony;
         static const std::array<sf::Color, 4> m_colorLUT;
+        bool m_hardcore = false;
     public:
         Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L);
         void trafienie();
@@ -15,5 +16,5 @@ class Stone : public sf::RectangleShape
         bool isDestroyed() const;
         void draw(sf::RenderTarget &target) const;
         int getHP() const;
-
+        void ustawKolorHardcore();
 };

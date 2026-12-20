@@ -12,12 +12,12 @@ Zakres indywidualny: Gra zręcznościowa typu Arkanoid na planszy z paletką ste
 #include <fstream>
 #include <string>
 
-enum class AppState { Menu, Playing, Scores, Exiting };
+enum class AppState { Menu, Playing, Hardcore, Scores, Exiting };
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({640, 480}), "Arkanoid");
     Menu menu(window.getSize().x, window.getSize().y);
-    Game game; 
+    Game game;
     AppState currentState = AppState::Menu;
     window.setFramerateLimit(60);
     sf::Font font;
@@ -28,6 +28,11 @@ int main() {
     wynikiText.setCharacterSize(24);
     wynikiText.setFillColor(sf::Color::White);
     wynikiText.setPosition({100.f, 80.f});
+    sf::Text Punkty(font);
+    Punkty.setCharacterSize(20);
+    Punkty.setStyle(sf::Text::Bold);
+    Punkty.setFillColor(sf::Color(250, 250, 250));
+    Punkty.setPosition({14.f, 10.f});
     // petla wieczna - dopoki okno jest otwarte
     while (window.isOpen()) {
 
@@ -50,11 +55,9 @@ int main() {
                 if (currentState == AppState::Menu) {
                     //obsluga menu z poziomu klawiszy (strzalki)
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Up) {
-                        myDelay(250);
                         menu.przesunG();
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Down) {
-                        myDelay(250);
                         menu.przesunD();
                     }
                     // uruchamianie procedur na skutek wyboru menu (wybor poziomu menu to ENTER)
@@ -63,6 +66,10 @@ int main() {
                         currentState = AppState::Playing;
                     }
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 1) {
+                        game = Game(true);
+                        currentState = AppState::Hardcore;
+                    }
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2) {
                         GameState state;
                         if (state.loadFromFile("savegame.txt")) {
                             state.apply(game.getPaletka(), game.getPilka(), game.getBloki());
@@ -71,7 +78,7 @@ int main() {
                             std::cout << "Blad wczytywania gry!" << std::endl;
                         }
                     }
-                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 2) {
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 3) {
                         std::ifstream plikWyniki("wyniki.txt");
                         std::string linia;
                         std::string lista = "Ostatnie wyniki:\n\n";
@@ -80,22 +87,25 @@ int main() {
                             lista += std::to_string(nr) + ". " + linia + " pkt\n";
                             nr++;
                         }
-                    if (nr == 1) {
-                        lista += "(Brak zapisanych wynikow)\n";
+                        if (nr == 1) {
+                            lista += "(Brak zapisanych wynikow)\n";
+                        }
+                        wynikiText.setString(lista);
+                        currentState = AppState::Scores;
                     }
-                    wynikiText.setString(lista);
-                    currentState = AppState::Scores;
-                    }
-                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 3) {
+                    if (keyPressed->scancode == sf::Keyboard::Scancode::Enter && menu.getSelectedItem() == 4) {
                         currentState = AppState::Exiting;
                     }
-                } else if (currentState == AppState::Playing) {
+                } else if (currentState == AppState::Playing || currentState == AppState::Hardcore) {
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
                         currentState = AppState::Menu;
                     }
                 } else if (currentState == AppState::Scores) {
                     if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
                         currentState = AppState::Menu;
+                    } else if (keyPressed->scancode == sf::Keyboard::Scancode::C) {
+                        std::ofstream plikWyniki("wyniki.txt", std::ios::trunc);
+                        wynikiText.setString("Ostatnie wyniki:\n\n(Brak zapisanych wynikow)\n\nESC - powrot do menu\nC - wyczysc wyniki");
                     }
                 }
             }
@@ -105,8 +115,11 @@ int main() {
             window.close();
         }
 
-        if (currentState == AppState::Playing) {
+        if (currentState == AppState::Playing || currentState == AppState::Hardcore) {
             game.update(sf::Time::Zero); //Aktualizacja stanu gry (ruch paletki, piłki, kolizje)
+            if (game.czyPorazka() || game.czyWszystkieZbite()) {
+                currentState = AppState::Menu;
+            }
         }
 
         //wyczysc obszar rysowania
@@ -114,8 +127,10 @@ int main() {
 
         if (currentState == AppState::Menu) {
             menu.draw(window);
-        } else if (currentState == AppState::Playing) {
+        } else if (currentState == AppState::Playing || currentState == AppState::Hardcore) {
             game.render(window);
+            Punkty.setString("PKT: " + std::to_string(game.getPunkty()));
+            window.draw(Punkty);
         } else if (currentState == AppState::Scores) {
             window.draw(wynikiText);
         }

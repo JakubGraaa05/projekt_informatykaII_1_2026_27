@@ -10,6 +10,8 @@ Paletka::Paletka(float sx, float sy, float sszerokosc, float swysokosc, float sv
     shape.setOrigin({szerokosc/2.f, wysokosc/2.f});
     shape.setPosition({x, y});
     shape.setFillColor(sf::Color::Red);
+    shape.setOutlineThickness(1.5f);
+    shape.setOutlineColor(sf::Color::White);
 }
 
 void Paletka::przesunLewo() {

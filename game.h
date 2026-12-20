@@ -13,9 +13,11 @@ private:
     std::vector<Stone> m_bloki;
     bool pilkaNaPaletce = true;
     int punkty = 0;
-
+    bool trybHardcore = false;
+    bool porazka = false;
+    int zycia = 3;
 public:
-    Game();
+    explicit Game(bool hardcore = false);
     void update(sf::Time dt);
     void render(sf::RenderTarget& target);
     bool zapiszGre(const std::string& filename);
@@ -26,5 +28,7 @@ public:
     Pilka& getPilka() {return m_pilka;}
     std::vector<Stone>& getBloki() {return m_bloki;}
     int getPunkty() const {return punkty;}
+    bool czyWszystkieZbite() const {return m_bloki.empty();}
+    bool czyPorazka() const {return porazka;}
 };
 

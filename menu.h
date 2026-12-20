@@ -3,7 +3,7 @@
 #include <iostream>
 #include <vector>
 
-#define MAX_LICZBA_POZIOMOW 4
+#define MAX_LICZBA_POZIOMOW 5
 
 
 class Menu
@@ -24,5 +24,3 @@ public:
 	void draw(sf::RenderWindow &window);//rysuj menu w oknie
 };
 
-//funklcja opozniajaca
-void myDelay(int opoznienie);

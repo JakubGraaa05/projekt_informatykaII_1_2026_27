@@ -1,13 +1,13 @@
 #include "menu.h"
 
 Menu::Menu(float width, float height)
-{	//laduj czcionke
-    
-    
+{	
+	//laduj czcionke 
 	if (!font.openFromFile("arial.ttf"))
 	{
 		return;
 	}
+
     sf::Text t(font);//w SFML 3 obiekt Text musi miec konstruktor z par font
 	//rysowanie elementow menu
 	t.setFont(font);	
@@ -17,18 +17,23 @@ Menu::Menu(float width, float height)
     menu.push_back(t);
 	t.setFont(font);
 	t.setFillColor(sf::Color::White);
-	t.setString("Wczytaj gre");
+	t.setString("Nowa gra(HARDCORE)");
 	t.setPosition(sf::Vector2f(width / 3, height / (MAX_LICZBA_POZIOMOW + 1) * 2));
 	menu.push_back(t);
 	t.setFont(font);
 	t.setFillColor(sf::Color::White);
-	t.setString("Ostatnie wyniki");
+	t.setString("Wczytaj gre");
 	t.setPosition(sf::Vector2f(width / 3, height / (MAX_LICZBA_POZIOMOW + 1) * 3));
+	menu.push_back(t);
+	t.setFont(font);
+	t.setFillColor(sf::Color::White);
+	t.setString("Ostatnie wyniki");
+	t.setPosition(sf::Vector2f(width / 3, height / (MAX_LICZBA_POZIOMOW + 1) * 4));
 	menu.push_back(t);
     t.setFont(font);
 	t.setFillColor(sf::Color::White);
 	t.setString("Wyjscie");
-	t.setPosition(sf::Vector2f(width / 3, height / (MAX_LICZBA_POZIOMOW + 1) * 4));
+	t.setPosition(sf::Vector2f(width / 3, height / (MAX_LICZBA_POZIOMOW + 1) * 5));
     menu.push_back(t);
 }
 

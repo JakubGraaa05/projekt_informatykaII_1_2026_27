@@ -2,6 +2,21 @@
 Temat projektu: Gra zręcznościowa typu Arkanoid
 
 Zakres indywidualny: Gra zręcznościowa typu Arkanoid na planszy z paletką sterowaną w poziomie przez jednego gracza, odbijającą się piłką oraz siatką zniszczalnych bloków o różnej wytrzymałości. Trafianie i rozbijanie bloków daje punkty, a spadnięcie piłki pod paletkę powoduje koniec gry.
+
+Tryby i opcje:
+- Nowa gra: standardowy tryb (3 życia gracza, bloki o wytrzymałości 1-3, piłka czeka na paletce do wciśnięcia spacji)
+- Nowa Gra(HARDCORE): tryb trudny z 1 życiem, zmienionym tłem i kolorem bloków; spadnięcie piłki natychmiastowy powrót do menu
+- Wczytaj gre: odtwarza zapisany stan (pozycja paletki, piłki oraz bloków z HP) z pliku savegame.txt
+- Ostatnie wyniki: wyświetla listę zapisanych wyników z wyniki.txt, z powrotem do menu (ESC) oraz czyszczeniem pliku (c)
+- Wyjście: zamyka okno i kończy program.
+
+Sterowanie:
+- A / D lub strzałki lewo / prawo: ruch paletki
+- Spacja: wystrzelenie piłki z paletki
+- F5: zapis stanu gry do savegame.txt
+- Strzałki góra / dół + Enter: nawigacja i wybór w menu
+- ESC: powrót do menu
+- c: wyczyszczenie wyników na ekranie wyników
 */
 #include <SFML/Graphics.hpp>
 #include <iostream>

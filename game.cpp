@@ -93,13 +93,14 @@ void Game::update(sf::Time dt) {
             if (plikWyniki.is_open()) {
                 plikWyniki << punkty << "\n";
             }
-            if (trybHardcore) {
+            
+            if (trybHardcore || zycia <= 0) {
                 std::cout << "porazka\n";
                 punkty = 0;
                 porazka = true;
                 return;
-            }
-            std::cout << "MISS! KONIEC GRY! PUNKTY SA ZLICZANE OD NOWA\n";
+            } 
+            std::cout << "MISS! Pozostale zycia: " << zycia << "\n";
             punkty = 0;
             pilkaNaPaletce = true;
             m_pilka.reset({m_paletka.getx(), startY}, {0.f, 0.f});

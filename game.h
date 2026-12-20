@@ -15,7 +15,7 @@ private:
     int punkty = 0;
     bool trybHardcore = false;
     bool porazka = false;
-    int zycia = 3;
+    int zycia = 3; 
 public:
     explicit Game(bool hardcore = false);
     void update(sf::Time dt);
@@ -30,5 +30,6 @@ public:
     int getPunkty() const {return punkty;}
     bool czyWszystkieZbite() const {return m_bloki.empty();}
     bool czyPorazka() const {return porazka;}
+    int getZycia() const {return zycia;}
 };
 
